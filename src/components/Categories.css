@@ -1,0 +1,127 @@
+
+.categories {
+    background: var(--ivory-light);
+  }
+  
+  /* Heading */
+  
+  .categories-heading {
+    text-align: center;
+    max-width: 750px;
+    margin: 0 auto 45px;
+  }
+  
+  /* Category grid */
+  
+  .categories-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  
+  /* Category card */
+  
+  .category-card {
+    position: relative;
+    display: block;
+    height: 370px;
+    overflow: hidden;
+    background: var(--forest);
+  }
+  
+  .category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+  }
+  
+  .category-card:hover img {
+    transform: scale(1.08);
+  }
+  
+  /* Image overlay */
+  
+  .category-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    padding: 22px 18px;
+    background: linear-gradient(
+      to top,
+      rgba(23, 35, 31, 0.9),
+      rgba(23, 35, 31, 0.05) 75%
+    );
+  }
+  
+  .category-overlay h3 {
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 20px;
+    font-weight: 600;
+  }
+  
+  .category-overlay p {
+    margin-top: 6px;
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 11px;
+  }
+  
+  .category-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+    color: var(--gold);
+    font-size: 18px;
+    transition: all 0.3s ease;
+  }
+  
+  .category-card:hover .category-arrow {
+    background: var(--gold);
+    color: var(--forest);
+  }
+  
+  /* Responsive */
+  
+  @media (max-width: 1000px) {
+    .categories-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .categories-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+  
+    .category-card {
+      height: 260px;
+    }
+  
+    .category-overlay {
+      padding: 15px 10px;
+    }
+  
+    .category-overlay h3 {
+      font-size: 16px;
+    }
+  
+    .category-overlay p {
+      font-size: 10px;
+    }
+  
+    .category-arrow {
+      width: 28px;
+      height: 28px;
+      font-size: 15px;
+    }
+  }
+  

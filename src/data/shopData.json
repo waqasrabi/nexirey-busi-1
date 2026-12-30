@@ -1,0 +1,117 @@
+
+{
+  "categories": [
+    {
+      "id": "bulb-vegetables",
+      "name": "Bulb Vegetables",
+      "description": "Fresh essentials for everyday cooking.",
+      "image": "/images/category-bulb-vegetables.jpg"
+    },
+    {
+      "id": "leafy-greens",
+      "name": "Leafy Greens",
+      "description": "Fresh greens selected for your table.",
+      "image": "/images/category-leafy-greens.jpg"
+    },
+    {
+      "id": "root-vegetables",
+      "name": "Root Vegetables",
+      "description": "Fresh roots for wholesome meals.",
+      "image": "/images/category-root-vegetables.jpg"
+    },
+    {
+      "id": "seasonal-produce",
+      "name": "Seasonal Produce",
+      "description": "Enjoy the best of every season.",
+      "image": "/images/category-seasonal-produce.jpg"
+    },
+    {
+      "id": "fresh-herbs",
+      "name": "Fresh Herbs",
+      "description": "Fresh flavours for your kitchen.",
+      "image": "/images/category-fresh-herbs.jpg"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Fresh Tomatoes",
+      "category": "bulb-vegetables",
+      "price": "Rs. 120 / kg",
+      "image": "/images/product-tomatoes.jpg",
+      "tag": "BULB FRESH"
+    },
+    {
+      "id": 2,
+      "name": "Fresh Potatoes",
+      "category": "bulb-vegetables",
+      "price": "Rs. 100 / kg",
+      "image": "/images/product-potatoes.jpg",
+      "tag": "HEALTHY"
+    },
+    {
+      "id": 3,
+      "name": "Red Onions",
+      "category": "bulb-vegetables",
+      "price": "Rs. 140 / kg",
+      "image": "/images/product-onions.jpg",
+      "tag": ""
+    },
+    {
+      "id": 4,
+      "name": "Fresh Spinach",
+      "category": "leafy-greens",
+      "price": "Rs. 60 / bunch",
+      "image": "/images/product-spinach.jpg",
+      "tag": "FRESH PICK"
+    },
+    {
+      "id": 5,
+      "name": "Green Cabbage",
+      "category": "leafy-greens",
+      "price": "Rs. 100 / kg",
+      "image": "/images/product-cabbage.jpg",
+      "tag": ""
+    },
+    {
+      "id": 6,
+      "name": "Fresh Carrots",
+      "category": "root-vegetables",
+      "price": "Rs. 100 / kg",
+      "image": "/images/product-carrots.jpg",
+      "tag": "POPULAR"
+    },
+    {
+      "id": 7,
+      "name": "Fresh Radishes",
+      "category": "root-vegetables",
+      "price": "Rs. 80 / kg",
+      "image": "/images/product-radishes.jpg",
+      "tag": ""
+    },
+    {
+      "id": 8,
+      "name": "Fresh Cauliflower",
+      "category": "seasonal-produce",
+      "price": "Rs. 120 / piece",
+      "image": "/images/product-cauliflower.jpg",
+      "tag": "SEASONAL"
+    },
+    {
+      "id": 9,
+      "name": "Green Peas",
+      "category": "seasonal-produce",
+      "price": "Rs. 180 / kg",
+      "image": "/images/product-peas.jpg",
+      "tag": "SEASONAL"
+    },
+    {
+      "id": 10,
+      "name": "Fresh Coriander",
+      "category": "fresh-herbs",
+      "price": "Rs. 40 / bunch",
+      "image": "/images/product-coriander.jpg",
+      "tag": "FRESH PICK"
+    }
+  ]
+}

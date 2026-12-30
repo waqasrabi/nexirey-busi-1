@@ -1,0 +1,1103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nexirey | Catalogue Manager</title>
+  <link rel="stylesheet" href="/admin.css" />
+
+  <style>
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .edit-button,
+    .cancel-button {
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 13px;
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .edit-button {
+      background: var(--ivory);
+      color: var(--forest);
+    }
+
+    .edit-button:hover {
+      background: var(--gold-soft);
+    }
+
+    .cancel-button {
+      background: transparent;
+      color: var(--text-muted);
+    }
+
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .form-actions button {
+      margin-top: 0;
+    }
+
+    .form-card h3 {
+      margin-bottom: 18px;
+    }
+
+    .image-upload {
+      display: grid;
+      gap: 9px;
+      margin: 10px 0 16px;
+    }
+
+    .image-upload input[type="file"] {
+      max-width: 100%;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .upload-button {
+      justify-self: start;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      padding: 8px 13px;
+      background: var(--ivory);
+      color: var(--forest);
+      cursor: pointer;
+      font: inherit;
+      font-size: 13px;
+    }
+
+    .upload-button:disabled {
+      cursor: not-allowed;
+      opacity: 0.55;
+    }
+
+    .image-preview {
+      display: none;
+      width: 110px;
+      height: 90px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      background: var(--ivory);
+    }
+
+    .image-help {
+      color: var(--text-muted);
+      font-size: 12px;
+      line-height: 1.5;
+    }
+
+    .catalogue-overview {
+      display: grid;
+      gap: 14px;
+    }
+
+    .catalogue-category {
+      padding: 13px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--ivory);
+    }
+
+    .catalogue-category-heading {
+      display: block;
+      margin-bottom: 9px;
+      color: var(--forest);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .catalogue-product-list {
+      display: grid;
+      gap: 7px;
+      padding-left: 14px;
+    }
+
+    .catalogue-product {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      color: var(--text);
+      font-size: 13px;
+    }
+
+    .catalogue-product-name {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .catalogue-product-price {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    .catalogue-empty {
+      color: var(--text-muted);
+      font-size: 12px;
+      font-style: italic;
+    }
+
+    input[readonly] {
+      background: var(--ivory);
+      color: var(--text-muted);
+      cursor: default;
+    }
+
+    @media (max-width: 550px) {
+      .item-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="admin-header">
+    <div>
+      <a href="/" class="brand">NEXIREY</a>
+      <span class="brand-subtitle">LOCAL CATALOGUE MANAGER</span>
+    </div>
+
+    <span class="local-badge">LOCAL WORKSPACE</span>
+  </header>
+
+  <main class="admin-container">
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">SHOP MANAGEMENT</p>
+        <h1>Catalogue Manager</h1>
+        <p class="page-description">
+          Manage your shop categories and product catalogue.
+        </p>
+      </div>
+
+      <button id="save-button" class="save-button" disabled>
+        Save Changes
+      </button>
+    </section>
+
+    <div id="status-message" class="status-message" role="status">
+      Loading catalogue...
+    </div>
+
+    <nav class="admin-tabs">
+      <button class="tab-button active" data-tab="categories">
+        Categories
+      </button>
+
+      <button class="tab-button" data-tab="products">
+        Products
+      </button>
+    </nav>
+
+    <!-- CATEGORIES PANEL -->
+
+    <section id="categories-panel" class="tab-panel">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Categories</h2>
+          <p>Organise the products in your shop.</p>
+        </div>
+
+        <span id="category-count" class="count-label">0 categories</span>
+      </div>
+
+      <div class="management-layout">
+
+        <form id="category-form" class="form-card">
+          <h3 id="category-form-heading">Add a category</h3>
+
+          <label for="category-name">Category name</label>
+          <input
+            id="category-name"
+            type="text"
+            placeholder="e.g. Bags & Accessories"
+            required
+          />
+
+          <label for="category-description">Description</label>
+          <input
+            id="category-description"
+            type="text"
+            placeholder="Short category description"
+            required
+          />
+
+          <label for="category-image">Uploaded category image</label>
+          <input
+            id="category-image"
+            type="text"
+            placeholder="Image path will appear after upload"
+            readonly
+            required
+          />
+
+          <div class="image-upload">
+            <label for="category-image-file">Or choose a category image</label>
+            <input
+              id="category-image-file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            />
+            <button id="category-upload-button" type="button" class="upload-button" disabled>
+              Upload Image
+            </button>
+            <img id="category-image-preview" class="image-preview" alt="Category image preview" />
+            <span class="image-help">JPG, PNG, WEBP or GIF. Maximum file size: 5 MB.</span>
+          </div>
+
+          <div class="form-actions">
+            <button id="category-submit" type="submit" class="primary-button">
+              Add Category
+            </button>
+
+            <button
+              id="category-cancel"
+              type="button"
+              class="cancel-button"
+              hidden
+            >
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="items-card catalogue-overview-card">
+          <h3>Complete catalogue</h3>
+          <div id="category-catalogue-overview" class="catalogue-overview"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PRODUCTS PANEL -->
+
+    <section id="products-panel" class="tab-panel hidden">
+
+      <div class="panel-heading">
+        <div>
+          <h2>Products</h2>
+          <p>Add products and assign them to categories.</p>
+        </div>
+
+        <span id="product-count" class="count-label">0 products</span>
+      </div>
+
+      <div class="management-layout">
+
+        <form id="product-form" class="form-card">
+          <h3 id="product-form-heading">Add a product</h3>
+
+          <label for="product-name">Product name</label>
+          <input
+            id="product-name"
+            type="text"
+            placeholder="e.g. Classic Leather Handbag"
+            required
+          />
+
+          <label for="product-category">Category</label>
+          <select id="product-category" required>
+            <option value="">Select a category</option>
+          </select>
+
+          <label for="product-price">Price</label>
+          <input
+            id="product-price"
+            type="text"
+            placeholder="e.g. $89.00"
+            required
+          />
+
+          <label for="product-image">Uploaded product image</label>
+          <input
+            id="product-image"
+            type="text"
+            placeholder="Image path will appear after upload"
+            readonly
+            required
+          />
+
+          <div class="image-upload">
+            <label for="product-image-file">Or choose a product image</label>
+            <input
+              id="product-image-file"
+              type="file"
+              accept="image/jpeg,image/png,image/webp,image/gif"
+            />
+            <button id="product-upload-button" type="button" class="upload-button" disabled>
+              Upload Image
+            </button>
+            <img id="product-image-preview" class="image-preview" alt="Product image preview" />
+            <span class="image-help">JPG, PNG, WEBP or GIF. Maximum file size: 5 MB.</span>
+          </div>
+
+          <label for="product-tag">Product tag (optional)</label>
+          <input
+            id="product-tag"
+            type="text"
+            placeholder="e.g. BESTSELLER"
+          />
+
+          <div class="form-actions">
+            <button id="product-submit" type="submit" class="primary-button">
+              Add Product
+            </button>
+
+            <button
+              id="product-cancel"
+              type="button"
+              class="cancel-button"
+              hidden
+            >
+              Cancel Edit
+            </button>
+          </div>
+        </form>
+
+        <div class="items-card catalogue-overview-card">
+          <h3>Complete catalogue</h3>
+          <div id="product-catalogue-overview" class="catalogue-overview"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer class="admin-footer">
+      <p>
+        Changes are saved to your local project.
+        Remember to commit and push them to GitHub when ready to publish.
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    let shopData = {
+      categories: [],
+      products: []
+    }
+
+    let hasUnsavedChanges = false
+
+    // IDs of categories and products currently being edited.
+    let editingCategoryId = null
+    let editingProductId = null
+
+    const saveButton = document.getElementById('save-button')
+    const statusMessage = document.getElementById('status-message')
+
+    const categoryCatalogueOverview = document.getElementById('category-catalogue-overview')
+    const productCatalogueOverview = document.getElementById('product-catalogue-overview')
+
+    const categoryForm = document.getElementById('category-form')
+    const productForm = document.getElementById('product-form')
+
+    const categoryNameInput = document.getElementById('category-name')
+    const categoryDescriptionInput = document.getElementById('category-description')
+    const categoryImageInput = document.getElementById('category-image')
+
+    const productNameInput = document.getElementById('product-name')
+    const productCategoryInput = document.getElementById('product-category')
+    const productPriceInput = document.getElementById('product-price')
+    const productImageInput = document.getElementById('product-image')
+    const productTagInput = document.getElementById('product-tag')
+
+    const categoryImageFile = document.getElementById('category-image-file')
+    const categoryUploadButton = document.getElementById('category-upload-button')
+    const categoryImagePreview = document.getElementById('category-image-preview')
+
+    const productImageFile = document.getElementById('product-image-file')
+    const productUploadButton = document.getElementById('product-upload-button')
+    const productImagePreview = document.getElementById('product-image-preview')
+
+    const categoryFormHeading = document.getElementById('category-form-heading')
+    const productFormHeading = document.getElementById('product-form-heading')
+
+    const categorySubmit = document.getElementById('category-submit')
+    const productSubmit = document.getElementById('product-submit')
+
+    const categoryCancel = document.getElementById('category-cancel')
+    const productCancel = document.getElementById('product-cancel')
+
+
+    // GENERAL FUNCTIONS
+
+    function showStatus(message, type = 'info') {
+      statusMessage.textContent = message
+      statusMessage.className = `status-message ${type}`
+    }
+
+
+    function markUnsaved() {
+      hasUnsavedChanges = true
+      saveButton.disabled = false
+      saveButton.textContent = 'Save Changes'
+
+      showStatus('You have unsaved changes.', 'warning')
+    }
+
+
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-button').forEach(button => {
+        button.classList.toggle(
+          'active',
+          button.dataset.tab === tabName
+        )
+      })
+
+      document.getElementById('categories-panel').classList.toggle(
+        'hidden',
+        tabName !== 'categories'
+      )
+
+      document.getElementById('products-panel').classList.toggle(
+        'hidden',
+        tabName !== 'products'
+      )
+    }
+
+
+    // IMAGE PREVIEW AND UPLOAD
+
+    function showImagePreview(preview, imagePath) {
+      if (imagePath) {
+        preview.src = imagePath
+        preview.style.display = 'block'
+        preview.onerror = () => {
+          preview.style.display = 'none'
+        }
+      } else {
+        preview.removeAttribute('src')
+        preview.style.display = 'none'
+      }
+    }
+
+    async function uploadSelectedImage(fileInput, pathInput, preview, uploadButton) {
+      const file = fileInput.files[0]
+
+      if (!file) {
+        showStatus('Please choose an image file first.', 'warning')
+        return
+      }
+
+      const allowedTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/gif']
+
+      if (!allowedTypes.includes(file.type)) {
+        showStatus('Unsupported image. Choose JPG, PNG, WEBP or GIF.', 'error')
+        return
+      }
+
+      if (file.size > 5 * 1024 * 1024) {
+        showStatus('Image size must not exceed 5 MB.', 'error')
+        return
+      }
+
+      uploadButton.disabled = true
+      uploadButton.textContent = 'Uploading...'
+
+      try {
+        const dataUrl = await new Promise((resolve, reject) => {
+          const reader = new FileReader()
+          reader.onload = () => resolve(reader.result)
+          reader.onerror = () => reject(new Error('Could not read the selected image.'))
+          reader.readAsDataURL(file)
+        })
+
+        const base64Data = dataUrl.split(',')[1]
+
+        const response = await fetch('/api/upload-image', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            mimeType: file.type,
+            data: base64Data
+          })
+        })
+
+        const result = await response.json()
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Image upload failed.')
+        }
+
+        pathInput.value = result.imagePath
+        showImagePreview(preview, result.imagePath)
+        fileInput.value = ''
+
+        showStatus(
+          'Image uploaded. The image path has been filled in. Submit the form, then save catalogue changes.',
+          'success'
+        )
+      } catch (error) {
+        showStatus(error.message || 'Image upload failed.', 'error')
+      } finally {
+        uploadButton.disabled = !fileInput.files.length
+        uploadButton.textContent = 'Upload Image'
+      }
+    }
+
+    categoryImageFile.addEventListener('change', () => {
+      const file = categoryImageFile.files[0]
+      categoryUploadButton.disabled = !file
+
+      if (file) {
+        showImagePreview(categoryImagePreview, URL.createObjectURL(file))
+      }
+    })
+
+    productImageFile.addEventListener('change', () => {
+      const file = productImageFile.files[0]
+      productUploadButton.disabled = !file
+
+      if (file) {
+        showImagePreview(productImagePreview, URL.createObjectURL(file))
+      }
+    })
+
+    categoryUploadButton.addEventListener('click', () => {
+      uploadSelectedImage(
+        categoryImageFile,
+        categoryImageInput,
+        categoryImagePreview,
+        categoryUploadButton
+      )
+    })
+
+    productUploadButton.addEventListener('click', () => {
+      uploadSelectedImage(
+        productImageFile,
+        productImageInput,
+        productImagePreview,
+        productUploadButton
+      )
+    })
+
+    // CATEGORY EDITING
+
+    function resetCategoryForm() {
+      categoryForm.reset()
+      categoryUploadButton.disabled = true
+      showImagePreview(categoryImagePreview, '')
+
+      editingCategoryId = null
+
+      categoryFormHeading.textContent = 'Add a category'
+      categorySubmit.textContent = 'Add Category'
+      categoryCancel.hidden = true
+    }
+
+
+    function startCategoryEdit(category) {
+      editingCategoryId = category.id
+
+      categoryNameInput.value = category.name
+      categoryDescriptionInput.value = category.description
+      categoryImageInput.value = category.image
+      showImagePreview(categoryImagePreview, category.image)
+
+      categoryFormHeading.textContent = 'Edit category'
+      categorySubmit.textContent = 'Update Category'
+      categoryCancel.hidden = false
+
+      switchTab('categories')
+
+      categoryNameInput.focus()
+
+      showStatus(
+        `Editing category: ${category.name}.`,
+        'info'
+      )
+    }
+
+
+    categoryCancel.addEventListener('click', () => {
+      resetCategoryForm()
+      showStatus('Category editing cancelled.')
+    })
+
+
+    // PRODUCT EDITING
+
+    function resetProductForm() {
+      productForm.reset()
+      productUploadButton.disabled = true
+      showImagePreview(productImagePreview, '')
+
+      editingProductId = null
+
+      productFormHeading.textContent = 'Add a product'
+      productSubmit.textContent = 'Add Product'
+      productCancel.hidden = true
+    }
+
+
+    function startProductEdit(product) {
+      editingProductId = product.id
+
+      productNameInput.value = product.name
+      productCategoryInput.value = product.category
+      productPriceInput.value = product.price
+      productImageInput.value = product.image
+      showImagePreview(productImagePreview, product.image)
+      productTagInput.value = product.tag || ''
+
+      productFormHeading.textContent = 'Edit product'
+      productSubmit.textContent = 'Update Product'
+      productCancel.hidden = false
+
+      switchTab('products')
+
+      productNameInput.focus()
+
+      showStatus(
+        `Editing product: ${product.name}.`,
+        'info'
+      )
+    }
+
+
+    productCancel.addEventListener('click', () => {
+      resetProductForm()
+      showStatus('Product editing cancelled.')
+    })
+
+
+    // UPDATE CATEGORY COUNT
+    function renderCategories() {
+      document.getElementById('category-count').textContent =
+        `${shopData.categories.length} categories`
+    }
+
+
+    // DELETE CATEGORY AND ITS PRODUCTS
+
+    function deleteCategory(category) {
+      const linkedProducts = shopData.products.filter(
+        product => product.category === category.id
+      )
+
+      let message
+
+      if (linkedProducts.length > 0) {
+        message =
+          `WARNING!\n\n` +
+          `You are about to delete the category "${category.name}".\n\n` +
+          `${linkedProducts.length} product(s) belong to this category.\n\n` +
+          `All these products will also be permanently removed from your catalogue.\n\n` +
+          `Do you want to continue?`
+      } else {
+        message =
+          `Delete the category "${category.name}"?\n\n` +
+          `This category currently has no products.`
+      }
+
+      if (!confirm(message)) {
+        return
+      }
+
+      shopData.categories = shopData.categories.filter(
+        item => item.id !== category.id
+      )
+
+      // Remove every product linked to this category.
+      shopData.products = shopData.products.filter(
+        product => product.category !== category.id
+      )
+
+      if (editingCategoryId === category.id) {
+        resetCategoryForm()
+      }
+
+      if (
+        editingProductId !== null &&
+        !shopData.products.some(
+          product => String(product.id) === String(editingProductId)
+        )
+      ) {
+        resetProductForm()
+      }
+
+      markUnsaved()
+      renderAll()
+
+      showStatus(
+        `Category "${category.name}" and ${linkedProducts.length} linked product(s) deleted. Save your changes to confirm.`,
+        'warning'
+      )
+    }
+
+
+    // UPDATE PRODUCT COUNT
+    function renderProducts() {
+      document.getElementById('product-count').textContent =
+        `${shopData.products.length} products`
+    }
+
+
+    // CATEGORY DROPDOWN
+
+    function renderCategoryOptions() {
+      const previousValue = productCategoryInput.value
+
+      productCategoryInput.innerHTML =
+        '<option value="">Select a category</option>'
+
+      shopData.categories.forEach(category => {
+        const option = document.createElement('option')
+        option.value = category.id
+        option.textContent = category.name
+
+        productCategoryInput.appendChild(option)
+      })
+
+      if (shopData.categories.some(
+        category => category.id === previousValue
+      )) {
+        productCategoryInput.value = previousValue
+      }
+    }
+
+
+    // RENDER THE COMPLETE CATALOGUE ON BOTH TABS
+    function renderCatalogueOverview(container) {
+      container.innerHTML = ''
+
+      if (shopData.categories.length === 0) {
+        const empty = document.createElement('p')
+        empty.className = 'catalogue-empty'
+        empty.textContent = 'No categories have been added yet.'
+        container.appendChild(empty)
+        return
+      }
+
+      shopData.categories.forEach(category => {
+        const categoryBlock = document.createElement('section')
+        categoryBlock.className = 'catalogue-category'
+
+        const heading = document.createElement('strong')
+        heading.className = 'catalogue-category-heading'
+        heading.textContent = category.name
+        categoryBlock.appendChild(heading)
+
+        const linkedProducts = shopData.products.filter(
+          product => product.category === category.id
+        )
+
+        if (linkedProducts.length === 0) {
+          const empty = document.createElement('p')
+          empty.className = 'catalogue-empty'
+          empty.textContent = 'No products in this category yet.'
+          categoryBlock.appendChild(empty)
+        } else {
+          const productItems = document.createElement('div')
+          productItems.className = 'catalogue-product-list'
+
+          linkedProducts.forEach(product => {
+            const productRow = document.createElement('div')
+            productRow.className = 'catalogue-product'
+
+            const productName = document.createElement('span')
+            productName.className = 'catalogue-product-name'
+            productName.textContent = product.name
+
+            const productPrice = document.createElement('span')
+            productPrice.className = 'catalogue-product-price'
+            productPrice.textContent = product.price
+
+            productRow.append(productName, productPrice)
+            productItems.appendChild(productRow)
+          })
+
+          categoryBlock.appendChild(productItems)
+        }
+
+        container.appendChild(categoryBlock)
+      })
+    }
+
+
+    // RENDER EVERYTHING
+    function renderAll() {
+      renderCategories()
+      renderCategoryOptions()
+      renderProducts()
+      renderCatalogueOverview(categoryCatalogueOverview)
+      renderCatalogueOverview(productCatalogueOverview)
+    }
+
+
+    // LOAD CATALOGUE
+
+    async function loadShopData() {
+      try {
+        const response = await fetch('/api/shop-data')
+
+        if (!response.ok) {
+          throw new Error('Could not load the shop catalogue.')
+        }
+
+        shopData = await response.json()
+
+        renderAll()
+
+        showStatus('Catalogue loaded successfully.', 'success')
+
+      } catch (error) {
+        showStatus(error.message, 'error')
+        saveButton.disabled = true
+      }
+    }
+
+
+    // ADD OR UPDATE CATEGORY
+
+    categoryForm.addEventListener('submit', event => {
+      event.preventDefault()
+
+      const name = categoryNameInput.value.trim()
+      const description = categoryDescriptionInput.value.trim()
+      const image = categoryImageInput.value.trim()
+
+      if (!image) {
+        showStatus('Please choose and upload a category image first.', 'warning')
+        return
+      }
+
+      if (editingCategoryId !== null) {
+
+        const category = shopData.categories.find(
+          item => item.id === editingCategoryId
+        )
+
+        if (!category) {
+          showStatus('Category could not be found.', 'error')
+          return
+        }
+
+        const duplicateName = shopData.categories.some(
+          item =>
+            item.id !== editingCategoryId &&
+            item.name.trim().toLowerCase() === name.toLowerCase()
+        )
+
+        if (duplicateName) {
+          showStatus('Another category already uses this name.', 'error')
+          return
+        }
+
+        // Preserve the existing category ID.
+        category.name = name
+        category.description = description
+        category.image = image
+
+        resetCategoryForm()
+        markUnsaved()
+        renderAll()
+
+        showStatus('Category updated. Save your changes to confirm.', 'success')
+
+      } else {
+
+        const id = name
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, '-')
+          .replace(/^-|-$/g, '')
+
+        if (!id) {
+          showStatus('Please enter a valid category name.', 'error')
+          return
+        }
+
+        const duplicateName = shopData.categories.some(
+          category =>
+            category.name.trim().toLowerCase() === name.toLowerCase()
+        )
+
+        const duplicateId = shopData.categories.some(
+          category => category.id === id
+        )
+
+        if (duplicateName || duplicateId) {
+          showStatus('This category already exists.', 'error')
+          return
+        }
+
+        shopData.categories.push({
+          id,
+          name,
+          description,
+          image
+        })
+
+        resetCategoryForm()
+        markUnsaved()
+        renderAll()
+
+        showStatus('Category added. Save your changes to confirm.', 'success')
+      }
+    })
+
+
+    // ADD OR UPDATE PRODUCT
+
+    productForm.addEventListener('submit', event => {
+      event.preventDefault()
+
+      const name = productNameInput.value.trim()
+      const category = productCategoryInput.value
+      const price = productPriceInput.value.trim()
+      const image = productImageInput.value.trim()
+      const tag = productTagInput.value.trim()
+
+      if (!image) {
+        showStatus('Please choose and upload a product image first.', 'warning')
+        return
+      }
+
+      if (!category) {
+        showStatus('Please select a product category.', 'error')
+        return
+      }
+
+      if (editingProductId !== null) {
+
+        const product = shopData.products.find(
+          item => String(item.id) === String(editingProductId)
+        )
+
+        if (!product) {
+          showStatus('Product could not be found.', 'error')
+          return
+        }
+
+        product.name = name
+        product.category = category
+        product.price = price
+        product.image = image
+        product.tag = tag
+
+        resetProductForm()
+        markUnsaved()
+        renderAll()
+
+        showStatus('Product updated. Save your changes to confirm.', 'success')
+
+      } else {
+
+        const nextId = shopData.products.reduce(
+          (maximum, product) => {
+            const id = Number(product.id)
+
+            return Number.isFinite(id)
+              ? Math.max(maximum, id)
+              : maximum
+          },
+          0
+        ) + 1
+
+        const newProduct = {
+          id: nextId,
+          name,
+          category,
+          price,
+          image,
+          tag
+        }
+
+        shopData.products.push(newProduct)
+
+        resetProductForm()
+        markUnsaved()
+        renderAll()
+
+        showStatus('Product added. Save your changes to confirm.', 'success')
+      }
+    })
+
+
+    // TAB NAVIGATION
+
+    document.querySelectorAll('.tab-button').forEach(button => {
+      button.addEventListener('click', () => {
+        switchTab(button.dataset.tab)
+      })
+    })
+
+
+    // SAVE CATALOGUE
+
+    saveButton.addEventListener('click', async () => {
+      if (!hasUnsavedChanges) {
+        return
+      }
+
+      saveButton.disabled = true
+      saveButton.textContent = 'Saving...'
+
+      try {
+        const response = await fetch('/api/shop-data', {
+          method: 'PUT',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(shopData)
+        })
+
+        const result = await response.json()
+
+        if (!response.ok) {
+          throw new Error(result.message || 'Could not save catalogue.')
+        }
+
+        hasUnsavedChanges = false
+
+        saveButton.textContent = 'Saved'
+
+        showStatus(result.message, 'success')
+
+      } catch (error) {
+        saveButton.disabled = false
+        saveButton.textContent = 'Save Changes'
+
+        showStatus(error.message, 'error')
+      }
+    })
+
+
+    // WARN BEFORE LEAVING WITH UNSAVED CHANGES
+
+    window.addEventListener('beforeunload', event => {
+      if (!hasUnsavedChanges) return
+
+      event.preventDefault()
+      event.returnValue = ''
+    })
+
+
+    // START
+
+    loadShopData()
+
+  </script>
+
+</body>
+</html>

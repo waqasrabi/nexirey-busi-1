@@ -1,0 +1,171 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  font-family: 'DM Sans', sans-serif;
+  color: #17231F;
+  background: #F5F1E8;
+
+  /* Nexirey brand colours */
+  --forest: #17231F;
+  --forest-light: #26372F;
+  --forest-soft: #34483D;
+
+  --ivory: #F5F1E8;
+  --ivory-light: #FAF8F2;
+
+  --gold: #C49A65;
+  --gold-hover: #D4AD7D;
+  --gold-soft: rgba(196, 154, 101, 0.14);
+
+  --white: #FFFFFF;
+
+  /* Supporting colours */
+  --text-main: #17231F;
+  --text-muted: #72776F;
+  --text-light: #EAE6DC;
+
+  --border: rgba(23, 35, 31, 0.12);
+  --border-light: rgba(255, 255, 255, 0.14);
+
+  /* Typography */
+  --font-body: 'DM Sans', sans-serif;
+  --font-heading: 'Playfair Display', serif;
+
+  /* Layout */
+  --container-width: 1200px;
+  --section-padding: 130px 0;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  background: var(--ivory);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul {
+  list-style: none;
+}
+
+/* Main layout */
+.container {
+  width: 90%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+}
+
+.section-padding {
+  padding: var(--section-padding);
+}
+
+/* Reusable typography */
+.section-label {
+  display: inline-block;
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-title {
+  font-family: var(--font-heading);
+  color: var(--forest);
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.section-description {
+  max-width: 650px;
+  margin: 16px auto 0;
+  color: var(--text-muted);
+  font-size: 15px;
+  line-height: 1.8;
+  text-align: center;
+}
+
+/* Reusable buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px 25px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background: var(--forest);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  background: var(--gold);
+  color: var(--forest);
+}
+
+.btn-secondary {
+  border: 1px solid var(--forest);
+  color: var(--forest);
+  background: transparent;
+}
+
+.btn-secondary:hover {
+  background: var(--forest);
+  color: var(--white);
+}
+
+/* Responsive spacing */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 105px 0;
+  }
+
+  .container {
+    width: 90%;
+  }
+}
